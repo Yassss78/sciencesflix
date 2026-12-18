@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta name="google-site-verification" content="LwcvyRmMAOK1Y4uBNEZxUOQnRAdXtHQqmhbUk-OwA0Y" />
     <meta charset="UTF-8">
+    <meta name="google-site-verification" content="LwcvyRmMAOK1Y4uBNEZxUOQnRAdXtHQqmhbUk-OwA0Y" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SciencesFlix - Le Succès Scolaire sur Mesure (78)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         body { background-color: #141414; font-family: 'Roboto', sans-serif; color: white; margin: 0; overflow-x: hidden; scroll-behavior: smooth; }
         .netflix-red { color: #E50914; }
@@ -14,14 +15,15 @@
         .bebas { font-family: 'Bebas Neue', cursive; }
         
         .hero-section {
-            height: 90vh;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.5) 0%, #141414 100%), 
+            min-height: 92vh;
+            background: linear-gradient(to right, rgba(20,20,20,0.92) 0%, rgba(20,20,20,0.4) 60%, rgba(20,20,20,0.1) 100%),
+                        linear-gradient(to top, #141414 0%, transparent 25%),
                         url('https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=1600');
             background-size: cover; background-position: center;
-            display: flex; align-items: center; padding: 0 5%;
+            display: flex; align-items: center; padding: 100px 5% 60px 5%;
         }
 
-        nav { background: linear-gradient(to bottom, rgba(0,0,0,0.8) 0%, transparent 100%); transition: 0.4s; }
+        nav { background: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, transparent 100%); transition: 0.4s; }
         
         .category-card { background: #2f2f2f; transition: 0.3s; cursor: pointer; border-radius: 4px; overflow: hidden; }
         .category-card:hover { transform: scale(1.05); z-index: 10; }
@@ -37,6 +39,12 @@
 
         .btn-contact-red { background-color: #E50914; color: white; transition: 0.3s; }
         .btn-contact-red:hover { background-color: #f6121d; transform: scale(1.05); }
+
+        .btn-whatsapp { background-color: #25D366; color: white; transition: 0.3s; }
+        .btn-whatsapp:hover { background-color: #1ebe5d; transform: scale(1.03); }
+
+        .btn-share-icon { color: white; transition: 0.3s; }
+        .btn-share-icon:hover { color: #E50914; transform: scale(1.1); }
     </style>
 </head>
 <body>
@@ -46,67 +54,397 @@
             <h1 class="netflix-red bebas text-5xl tracking-tighter cursor-pointer" onclick="window.scrollTo(0,0)">SCIENCES<span class="text-white text-xl">FLIX</span></h1>
             <ul class="hidden md:flex gap-6 text-sm font-bold items-center">
                 <li class="text-white cursor-pointer hover:opacity-80 transition" onclick="window.scrollTo(0,0)">Accueil</li>
-                <li class="text-gray-300 cursor-pointer hover:text-white transition" onclick="openModal('')">Réserver</li>
-                <li class="text-gray-500 italic font-normal tracking-tight">Boutique (Prochainement)</li>
-                <li class="text-gray-500 hover:text-gray-300 transition text-xs border-l border-zinc-700 pl-6">
-                    <a href="TON_LIEN_SUMUP_ICI" target="_blank">Paiement Sécurisé</a>
+                <li class="text-gray-300 cursor-pointer hover:text-white transition" onclick="openModal('')">Réserver un cours</li>
+                <li class="text-gray-300 cursor-pointer hover:text-white transition"><a href="#avis">Avis (5/5)</a></li>
+                <li class="text-gray-300 cursor-pointer hover:text-netflix-red transition flex items-center gap-2" onclick="openFichesModal()">
+                    <span>Fiches de Révision</span>
+                    <span class="bg-netflix-red text-white text-[10px] px-1.5 py-0.5 rounded uppercase">Nouveau</span>
                 </li>
             </ul>
         </div>
         <div class="flex items-center gap-3">
+            <button onclick="openFichesModal()" class="md:hidden bg-zinc-800 border border-zinc-700 text-white px-3 py-2 rounded text-xs font-bold uppercase tracking-wider">Fiches</button>
+            
+            <button onclick="shareSite()" class="btn-share-icon flex items-center justify-center" title="Partager">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-7 h-7">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5a2.25 2.25 0 1 1 0-2.186m0 2.186 9.566 5.314m-9.566-7.5a2.25 2.25 0 1 1 0-2.186m9.566 5.314a2.25 2.25 0 1 1 0 2.186m0-2.186c-.18.324-.283.696-.283 1.093s.103.77.283 1.093m0-2.186 9.566-5.314" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 8.25H7.5a2.25 2.25 0 0 0-2.25 2.25v9a2.25 2.25 0 0 0 2.25 2.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-9a2.25 2.25 0 0 0-2.25-2.25H15m0-3-3-3m0 0-3 3m3-3V15" />
+                </svg>
+            </button>
+            
             <div class="hidden sm:flex w-8 h-8 bg-blue-600 rounded items-center justify-center text-xs font-bold text-white uppercase shadow-lg">PRO</div>
             <button onclick="toggleContactModal()" class="btn-contact-red px-5 py-2 rounded text-xs font-bold uppercase tracking-widest shadow-lg">Contact</button>
         </div>
     </nav>
 
+    <!-- MODALE CONTACT -->
     <div id="contactModal" class="modal-overlay">
         <div class="modal-content max-w-sm text-center border-red-900">
             <h3 class="bebas text-4xl mb-6 netflix-red">Contact Support</h3>
             <div class="space-y-6">
                 <div>
                     <p class="text-gray-400 text-xs uppercase font-bold mb-1 tracking-widest">Email direct</p>
-                    <p class="text-xl font-bold break-all">scienceflixpro@gmail.com</p>
+                    <p class="text-lg font-bold break-all">scienceflixpro@gmail.com</p>
+                </div>
+                <div class="border-t border-zinc-800 pt-6">
+                    <p class="text-gray-400 text-xs uppercase font-bold mb-2 tracking-widest">WhatsApp direct</p>
+                    <p class="text-lg font-bold mb-3">07 53 43 15 55</p>
+                    <a href="https://wa.me/33753431555?text=Bonjour%2C%0A%0AJe%20souhaite%20avoir%20des%20renseignements%20sur%20les%20cours%20SciencesFlix." target="_blank" class="btn-whatsapp w-full py-3 rounded font-bold uppercase text-sm tracking-widest flex items-center justify-center gap-2 shadow-lg">
+                        <i class="fab fa-whatsapp text-xl"></i> Écrire sur WhatsApp
+                    </a>
                 </div>
             </div>
-            <button onclick="toggleContactModal()" class="mt-10 bg-white text-black w-full py-3 rounded font-bold uppercase text-sm tracking-widest hover:bg-gray-200 transition">Fermer</button>
+            <button onclick="toggleContactModal()" class="mt-8 bg-white text-black w-full py-3 rounded font-bold uppercase text-sm tracking-widest hover:bg-gray-200 transition">Fermer</button>
         </div>
     </div>
 
+    <!-- HERO SECTION ÉPURÉE & PERCUTANTE -->
     <section class="hero-section">
-        <div class="max-w-2xl text-left">
-            <h2 class="bebas text-8xl md:text-9xl mb-4 leading-none uppercase shadow-text">Prenez le <span class="netflix-red">Contrôle</span></h2>
-            <div class="flex items-center gap-4 mb-6 font-bold uppercase tracking-widest text-sm">
-                <span class="text-green-500">Saison 2026</span>
-                <span class="border border-zinc-500 px-2">Réussite</span>
-                <span>Yvelines (78)</span>
+        <div class="max-w-xl text-left">
+            <div class="flex items-center gap-2 mb-3">
+                <span class="bg-netflix-red text-white font-black text-xs px-1.5 py-0.5 rounded-sm tracking-tighter">N</span>
+                <span class="text-xs font-bold tracking-[0.25em] text-gray-300 uppercase">Série Originale • Yvelines (78)</span>
             </div>
-            <p class="text-xl text-gray-200 mb-8 leading-relaxed shadow-text">
-                Bien plus qu'un simple soutien scolaire. Nous transformons vos difficultés en forces pour impacter durablement vos résultats. Coaching intensif et méthodes d'élite pour décrocher la mention que vous méritez.
+
+            <h2 class="bebas text-7xl md:text-9xl mb-4 leading-[0.9] uppercase">Prenez le <span class="netflix-red">Contrôle</span></h2>
+            
+            <div class="flex flex-wrap items-center gap-3 mb-5 font-bold text-xs md:text-sm">
+                <span class="text-green-500">Recommandé à 98 %</span>
+                <span class="text-gray-400">2026</span>
+                <span class="border border-zinc-500 px-1.5 py-0.5 text-xs text-gray-300">Collège & Lycée</span>
+                <span class="text-gray-400">Objectif Mention</span>
+            </div>
+
+            <p class="text-lg md:text-xl text-gray-200 mb-8 leading-snug font-normal">
+                Votre réussite est une série : ne ratez aucun épisode. Coaching sur mesure du premier chapitre jusqu'au final des examens.
             </p>
-            <div class="flex gap-4">
-                <button onclick="openModal('')" class="bg-white text-black px-10 py-3 rounded font-bold hover:bg-gray-200 transition text-lg uppercase tracking-wider shadow-lg">▶ Commencer maintenant</button>
+
+            <div class="flex flex-wrap gap-4">
+                <button onclick="openModal('')" class="bg-white text-black px-8 py-3.5 rounded font-bold hover:bg-gray-200 transition text-base md:text-lg flex items-center gap-2 shadow-xl">
+                    <i class="fas fa-play"></i> Lancer la saison
+                </button>
+                <button onclick="openFichesModal()" class="bg-zinc-600/70 hover:bg-zinc-600/90 backdrop-blur-md text-white px-7 py-3.5 rounded font-bold transition text-base md:text-lg flex items-center gap-2 shadow-xl">
+                    <i class="fas fa-file-pdf netflix-red"></i> Fiches PDF
+                </button>
             </div>
         </div>
     </section>
 
-    <section class="px-[5%] py-20 bg-black relative z-10">
-        <h3 class="text-2xl font-bold mb-10 italic uppercase tracking-wider text-white">Vos Objectifs (Matières)</h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div onclick="openModal('Mathématiques')" class="category-card aspect-video relative flex items-center justify-center group">
-                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=600" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition duration-300">
-                <span class="relative bebas text-4xl tracking-widest text-white shadow-text">MATHÉMATIQUES</span>
+    <section class="px-[5%] py-20 bg-[#141414] relative z-10">
+        <h3 class="text-xl md:text-2xl font-bold mb-8 tracking-wide text-white">Choisissez votre programme</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div onclick="openModal('Mathématiques')" class="category-card aspect-video relative flex items-center justify-center group border border-zinc-800 hover:border-zinc-500">
+                <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=600" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-75 transition duration-300" alt="Maths">
+                <span class="relative bebas text-4xl tracking-widest text-white drop-shadow-lg">MATHÉMATIQUES</span>
             </div>
-            <div onclick="openModal('Physique-Chimie')" class="category-card aspect-video relative flex items-center justify-center group text-center">
-                <img src="https://images.unsplash.com/photo-1453847668862-487637052f8a?auto=format&fit=crop&q=80&w=600" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition duration-300">
-                <span class="relative bebas text-4xl tracking-widest text-white shadow-text">PHYSIQUE<br>CHIMIE</span>
+            <div onclick="openModal('Physique-Chimie')" class="category-card aspect-video relative flex items-center justify-center group text-center border border-zinc-800 hover:border-zinc-500">
+                <img src="https://images.unsplash.com/photo-1453847668862-487637052f8a?auto=format&fit=crop&q=80&w=600" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-75 transition duration-300" alt="Physique">
+                <span class="relative bebas text-4xl tracking-widest text-white drop-shadow-lg">PHYSIQUE<br>CHIMIE</span>
             </div>
-            <div onclick="openModal('SVT')" class="category-card aspect-video relative flex items-center justify-center group">
-                <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&q=80&w=600" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 transition duration-300">
-                <span class="relative bebas text-4xl tracking-widest text-white text-white shadow-text">SVT</span>
+            <div onclick="openModal('SVT')" class="category-card aspect-video relative flex items-center justify-center group border border-zinc-800 hover:border-zinc-500">
+                <img src="https://images.unsplash.com/photo-1530026405186-ed1f139313f8?auto=format&fit=crop&q=80&w=600" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-75 transition duration-300" alt="SVT">
+                <span class="relative bebas text-4xl tracking-widest text-white drop-shadow-lg">SVT</span>
             </div>
         </div>
     </section>
 
+    <!-- SECTION AVIS SUPERPROF -->
+    <section id="avis" class="px-[5%] py-20 bg-[#141414] border-t border-zinc-900 relative z-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="bg-netflix-red text-white font-black text-[10px] px-1.5 py-0.5 rounded-sm uppercase tracking-wider">Vérifié</span>
+                    <span class="text-xs font-bold tracking-[0.2em] text-gray-400 uppercase">Avis & Recommandations</span>
+                </div>
+                <h3 class="bebas text-4xl md:text-5xl tracking-wide text-white">Ce qu'en disent nos <span class="netflix-red">familles</span></h3>
+            </div>
+            
+            <!-- Badge Note Globale -->
+            <div class="flex items-center gap-3 bg-zinc-900 border border-zinc-800 px-5 py-3 rounded-lg self-start md:self-auto">
+                <div class="flex text-yellow-400 text-sm">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="text-sm font-bold text-white">
+                    5.0 / 5 <span class="text-gray-400 font-normal">• 12 avis certifiés</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grille des avis -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            
+            <!-- Avis 1 : Rayane -->
+            <div class="bg-[#181818] border border-zinc-800 hover:border-zinc-600 p-6 rounded-lg transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-green-900/40 text-green-400 border border-green-800 px-2 py-0.5 rounded">+5 pts (8 → 13/20)</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Yassin a donné des cours de mathématiques à ma fille durant son année de 1ère scientifique et cette dernière a réussi à passer de 8 à 13 de moyenne. En plus d'être ponctuel et impliqué dans son travail, Yassin est très pédagogue et propose de nombreuses techniques de méthodologie. Je le recommande fortement !"
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+                    <div class="w-9 h-9 rounded-full bg-netflix-red flex items-center justify-center font-bold text-sm text-white">R</div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Rayane</p>
+                        <p class="text-xs text-gray-500">Maman • 1ère Scientifique</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avis 2 : Jean François -->
+            <div class="bg-[#181818] border border-zinc-800 hover:border-zinc-600 p-6 rounded-lg transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-green-900/40 text-green-400 border border-green-800 px-2 py-0.5 rounded">+5 pts (7 → 12/20)</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Je voudrais remercier Yassin parce qu'il a sauvé le bac de mon fils. En effet, en seulement 1 an grâce aux cours de Yassin, mon fils est passé de 7 à 12 en maths ce qui lui a permis d'avoir son bac. Je recommande beaucoup surtout que c'est quelqu'un de sérieux et ponctuel."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+                    <div class="w-9 h-9 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-sm text-white">J</div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Jean François</p>
+                        <p class="text-xs text-gray-500">Parent • Terminale (Bac)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avis 3 : Bouchra -->
+            <div class="bg-[#181818] border border-zinc-800 hover:border-zinc-600 p-6 rounded-lg transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wider bg-green-900/40 text-green-400 border border-green-800 px-2 py-0.5 rounded">+5 pts (9 → 14/20)</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Merci encore Yassin ! Vraiment super compétent, pédagogue, disponible et patient. Je suis passée de 9 de moyenne au premier trimestre à 14 au deuxième trimestre en mathématiques. Vraiment c'est un des meilleurs profs que j'ai pu avoir en maths."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+                    <div class="w-9 h-9 rounded-full bg-red-800 flex items-center justify-center font-bold text-sm text-white">B</div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Bouchra</p>
+                        <p class="text-xs text-gray-500">Élève de Maths</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avis 4 : Nadia -->
+            <div class="bg-[#181818] border border-zinc-800 hover:border-zinc-600 p-6 rounded-lg transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-500">Janvier 2023</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Yassin est très pédagogue. Il est à l'écoute de son élève. J'ai apprécié les comptes-rendus par mail après chaque séance et les conseils. Yassin est un professeur consciencieux."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+                    <div class="w-9 h-9 rounded-full bg-blue-700 flex items-center justify-center font-bold text-sm text-white">N</div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Nadia</p>
+                        <p class="text-xs text-gray-500">Élève de Maths</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avis 5 : Khadija -->
+            <div class="bg-[#181818] border border-zinc-800 hover:border-zinc-600 p-6 rounded-lg transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-500">Août 2023</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Ce jeune homme est un EXCELLENT prof de mathématiques, patient, pédagogue, à l'écoute et bienveillant. Mon fils avait 9/20 de moyenne en mathématiques l'année dernière en 3ème, actuellement en 2nde générale..."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+                    <div class="w-9 h-9 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-sm text-white">K</div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Khadija</p>
+                        <p class="text-xs text-gray-500">Parent • 3ème / 2nde</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avis 6 : Isabel -->
+            <div class="bg-[#181818] border border-zinc-800 hover:border-zinc-600 p-6 rounded-lg transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-500">Superprof</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Les techniques d'apprentissage de Monsieur Yassin sont irréprochables. Grâce à lui mon fils Clément a réussi à évoluer en mathématiques en aussi peu de temps. C'est remarquable, je vous le recommande en tant que professeur."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+                    <div class="w-9 h-9 rounded-full bg-netflix-red flex items-center justify-center font-bold text-sm text-white">I</div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Isabel</p>
+                        <p class="text-xs text-gray-500">Maman de Clément</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avis 7 : Matthias -->
+            <div class="bg-[#181818] border border-zinc-800 hover:border-zinc-600 p-6 rounded-lg transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-500">Mars 2023</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Réponse très rapide, disponibilité immédiate, très pédagogique. Merci !"
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+                    <div class="w-9 h-9 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-sm text-white">M</div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Matthias</p>
+                        <p class="text-xs text-gray-500">Élève de Maths</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avis 8 : Sarah -->
+            <div class="bg-[#181818] border border-zinc-800 hover:border-zinc-600 p-6 rounded-lg transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-500">Superprof</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Yassin super prof de maths, mon fils ne comprenait pas bien les cours à l'école. Les cours supplémentaires avec Yassin lui ont permis de progresser. Yassin est une très bonne source de motivation et est à l'écoute ! Top merci."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+                    <div class="w-9 h-9 rounded-full bg-red-800 flex items-center justify-center font-bold text-sm text-white">S</div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Sarah</p>
+                        <p class="text-xs text-gray-500">Maman • Maths</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avis 9 : Saoussen -->
+            <div class="bg-[#181818] border border-zinc-800 hover:border-zinc-600 p-6 rounded-lg transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-500">Superprof</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Yassin donne de très bons cours ! Il est très à l'écoute et très patient, grâce à lui la moyenne en mathématiques de mon fils a augmenté."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+                    <div class="w-9 h-9 rounded-full bg-blue-700 flex items-center justify-center font-bold text-sm text-white">S</div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Saoussen</p>
+                        <p class="text-xs text-gray-500">Maman • Maths</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avis 10 : Younes -->
+            <div class="bg-[#181818] border border-zinc-800 hover:border-zinc-600 p-6 rounded-lg transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-500">Superprof</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Professeur très à l'écoute sachant viser les difficultés de l'élève, je recommande fortement."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+                    <div class="w-9 h-9 rounded-full bg-zinc-700 flex items-center justify-center font-bold text-sm text-white">Y</div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Younes</p>
+                        <p class="text-xs text-gray-500">Élève / Parent</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avis 11 : Moncef -->
+            <div class="bg-[#181818] border border-zinc-800 hover:border-zinc-600 p-6 rounded-lg transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-500">Superprof</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Yassin est un professeur très pédagogue et à l'écoute de son élève. Je le recommande."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+                    <div class="w-9 h-9 rounded-full bg-netflix-red flex items-center justify-center font-bold text-sm text-white">M</div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Moncef</p>
+                        <p class="text-xs text-gray-500">Élève / Parent</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Avis 12 : Marie -->
+            <div class="bg-[#181818] border border-zinc-800 hover:border-zinc-600 p-6 rounded-lg transition duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="flex text-yellow-400 text-xs gap-0.5">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="text-[10px] text-gray-500">Superprof</span>
+                    </div>
+                    <p class="text-gray-300 text-sm leading-relaxed italic mb-6">
+                        "Yassin est un très bon professeur, il est à l'écoute de ses élèves et dispose d'une bonne pédagogie. Je le recommande vivement."
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 border-t border-zinc-800/80">
+                    <div class="w-9 h-9 rounded-full bg-red-800 flex items-center justify-center font-bold text-sm text-white">M</div>
+                    <div>
+                        <p class="font-bold text-sm text-white">Marie</p>
+                        <p class="text-xs text-gray-500">Élève / Parent</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MODALE RÉSERVATION COURS -->
     <div id="classModal" class="modal-overlay">
         <div class="modal-content">
             <h3 id="modalTitle" class="bebas text-4xl mb-2 text-center text-white">Choisir votre programme</h3>
@@ -144,54 +482,141 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <h4 class="bebas text-2xl mb-4 text-center border-b border-zinc-700 pb-2 text-white">SAMEDI</h4>
-                        <button onclick="finishBooking('SAMEDI', '09:00 - 11:00')" class="slot-btn border border-zinc-700"><span>09:00</span> <span class="netflix-red">11:00</span></button>
-                        <button onclick="finishBooking('SAMEDI', '11:30 - 13:30')" class="slot-btn border border-zinc-700"><span>11:30</span> <span class="netflix-red">13:30</span></button>
-                        <button onclick="finishBooking('SAMEDI', '14:00 - 16:00')" class="slot-btn border border-zinc-700"><span>14:00</span> <span class="netflix-red">16:00</span></button>
-                        <button onclick="finishBooking('SAMEDI', '16:30 - 18:30')" class="slot-btn border border-zinc-700"><span>16:30</span> <span class="netflix-red">18:30</span></button>
+                        <button onclick="chooseBookingChannel('SAMEDI', '09:00 - 11:00')" class="slot-btn border border-zinc-700"><span>09:00</span> <span class="netflix-red">11:00</span></button>
+                        <button onclick="chooseBookingChannel('SAMEDI', '11:30 - 13:30')" class="slot-btn border border-zinc-700"><span>11:30</span> <span class="netflix-red">13:30</span></button>
+                        <button onclick="chooseBookingChannel('SAMEDI', '14:00 - 16:00')" class="slot-btn border border-zinc-700"><span>14:00</span> <span class="netflix-red">16:00</span></button>
+                        <button onclick="chooseBookingChannel('SAMEDI', '16:30 - 18:30')" class="slot-btn border border-zinc-700"><span>16:30</span> <span class="netflix-red">18:30</span></button>
                     </div>
                     <div>
                         <h4 class="bebas text-2xl mb-4 text-center border-b border-zinc-700 pb-2 text-white">DIMANCHE</h4>
-                        <button onclick="finishBooking('DIMANCHE', '09:00 - 11:00')" class="slot-btn border border-zinc-700"><span>09:00</span> <span class="netflix-red">11:00</span></button>
-                        <button onclick="finishBooking('DIMANCHE', '11:30 - 13:30')" class="slot-btn border border-zinc-700"><span>11:30</span> <span class="netflix-red">13:30</span></button>
-                        <button onclick="finishBooking('DIMANCHE', '14:00 - 16:00')" class="slot-btn border border-zinc-700"><span>14:00</span> <span class="netflix-red">16:00</span></button>
-                        <button onclick="finishBooking('DIMANCHE', '16:30 - 18:30')" class="slot-btn border border-zinc-700"><span>16:30</span> <span class="netflix-red">18:30</span></button>
+                        <button onclick="chooseBookingChannel('DIMANCHE', '09:00 - 11:00')" class="slot-btn border border-zinc-700"><span>09:00</span> <span class="netflix-red">11:00</span></button>
+                        <button onclick="chooseBookingChannel('DIMANCHE', '11:30 - 13:30')" class="slot-btn border border-zinc-700"><span>11:30</span> <span class="netflix-red">13:30</span></button>
+                        <button onclick="chooseBookingChannel('DIMANCHE', '14:00 - 16:00')" class="slot-btn border border-zinc-700"><span>14:00</span> <span class="netflix-red">16:00</span></button>
+                        <button onclick="chooseBookingChannel('DIMANCHE', '16:30 - 18:30')" class="slot-btn border border-zinc-700"><span>16:30</span> <span class="netflix-red">18:30</span></button>
                     </div>
                 </div>
+            </div>
+
+            <!-- Étape Finale : Choix WhatsApp ou Email -->
+            <div id="stepSendBooking" class="hidden text-center space-y-4">
+                <p class="text-gray-300 text-sm mb-4">Comment souhaitez-vous envoyer votre demande pré-remplie ?</p>
+                <button onclick="sendBookingWhatsApp()" class="btn-whatsapp w-full py-4 rounded font-bold uppercase tracking-wider text-base shadow-lg flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-2xl"></i> Envoyer par WhatsApp
+                </button>
+                <button onclick="sendBookingEmail()" class="btn-contact-red w-full py-4 rounded font-bold uppercase tracking-wider text-base shadow-lg flex items-center justify-center gap-2">
+                    <i class="fas fa-envelope text-xl"></i> Envoyer par Email
+                </button>
             </div>
 
             <button onclick="hideModal()" class="mt-8 text-gray-500 hover:text-white text-sm underline block w-full text-center">Fermer</button>
         </div>
     </div>
 
-    <footer class="p-12 bg-black text-gray-600 text-center border-t border-zinc-900 relative z-10">
-        <p class="bebas text-3xl mb-4 text-zinc-800 tracking-widest">SCIENCESFLIX</p>
-        <div class="text-xs space-y-2 uppercase tracking-tighter">
-            <p>Email Support : scienceflixpro@gmail.com</p>
+    <!-- MODALE COMMANDER DES FICHES PDF -->
+    <div id="fichesModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3 id="ficheModalTitle" class="bebas text-4xl mb-2 text-center text-white">Fiches de Révision <span class="netflix-red">PDF</span></h3>
+            <p id="ficheDetails" class="netflix-red font-bold mb-8 uppercase text-center text-xs tracking-widest">Étape 1 : Choisissez votre classe</p>
+
+            <!-- Étape 1 : Classe -->
+            <div id="ficheStepClass" class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                <button onclick="selectFicheClass('6ème')" class="bg-zinc-800 py-4 rounded font-bold hover:bg-netflix-red transition uppercase text-white">6ème</button>
+                <button onclick="selectFicheClass('5ème')" class="bg-zinc-800 py-4 rounded font-bold hover:bg-netflix-red transition uppercase text-white">5ème</button>
+                <button onclick="selectFicheClass('4ème')" class="bg-zinc-800 py-4 rounded font-bold hover:bg-netflix-red transition uppercase text-white">4ème</button>
+                <button onclick="selectFicheClass('3ème')" class="bg-zinc-800 py-4 rounded font-bold hover:bg-netflix-red transition uppercase text-white">3ème</button>
+                <button onclick="selectFicheClass('2nde')" class="bg-zinc-800 py-4 rounded font-bold hover:bg-netflix-red transition uppercase text-white">2nde</button>
+                <button onclick="selectFicheClass('1ère')" class="bg-zinc-800 py-4 rounded font-bold hover:bg-netflix-red transition uppercase text-white">1ère</button>
+                <button onclick="selectFicheClass('Terminale')" class="bg-zinc-800 py-4 rounded font-bold hover:bg-netflix-red transition uppercase text-white col-span-2 sm:col-span-3">Terminale</button>
+            </div>
+
+            <!-- Étape 2 : Matière -->
+            <div id="ficheStepSubject" class="hidden grid grid-cols-1 gap-4">
+                <button onclick="selectFicheSubject('Mathématiques')" class="bg-zinc-800 py-4 rounded font-bold hover:bg-netflix-red transition uppercase text-white">Mathématiques</button>
+                <button onclick="selectFicheSubject('Physique-Chimie')" class="bg-zinc-800 py-4 rounded font-bold hover:bg-netflix-red transition uppercase text-white">Physique-Chimie</button>
+                <button onclick="selectFicheSubject('SVT')" class="bg-zinc-800 py-4 rounded font-bold hover:bg-netflix-red transition uppercase text-white">SVT</button>
+                <button onclick="selectFicheSubject('Pack Complet (Maths + PC + SVT)')" class="bg-zinc-900 border border-red-600 py-4 rounded font-bold hover:bg-netflix-red transition uppercase text-white">Pack Complet (Toutes les matières)</button>
+            </div>
+
+            <!-- Étape 3 : Récapitulatif et Envoi WhatsApp ou Mail -->
+            <div id="ficheStepConfirm" class="hidden text-center space-y-4">
+                <div class="bg-zinc-900 p-6 rounded-lg border border-zinc-700 text-left space-y-3 mb-4">
+                    <p class="text-sm text-gray-400 uppercase tracking-wider font-bold">Comment recevoir vos fiches ?</p>
+                    <p class="text-gray-200 text-sm leading-relaxed">
+1. Cliquez sur un bouton ci-dessous pour m'envoyer votre demande pré-remplie.<br>
+2. Je vous réponds avec le <strong>lien de paiement sécurisé</strong>.<br>
+3. Dès réception, je vous envoie le <strong>dossier complet (PDF / ZIP)</strong> par WhatsApp, mail ou lien Drive !
+                    </p>
+                </div>
+                <button onclick="finishFicheOrderWhatsApp()" class="btn-whatsapp w-full py-4 rounded font-bold uppercase tracking-wider text-base shadow-lg flex items-center justify-center gap-2">
+                    <i class="fab fa-whatsapp text-2xl"></i> Envoyer ma demande sur WhatsApp
+                </button>
+                <button onclick="finishFicheOrderEmail()" class="btn-contact-red w-full py-4 rounded font-bold uppercase tracking-wider text-base shadow-lg flex items-center justify-center gap-2">
+                    <i class="fas fa-envelope mr-2"></i> Envoyer ma demande par mail
+                </button>
+            </div>
+
+            <button onclick="hideFichesModal()" class="mt-8 text-gray-500 hover:text-white text-sm underline block w-full text-center">Fermer</button>
+        </div>
+    </div>
+
+    <footer class="p-12 bg-black text-gray-500 text-center border-t border-zinc-900 relative z-10">
+        <p class="bebas text-3xl mb-3 text-zinc-700 tracking-widest">SCIENCESFLIX</p>
+        <div class="text-xs space-y-2 uppercase tracking-tighter text-gray-600">
+            <p>Email Support : scienceflixpro@gmail.com • WhatsApp : 07 53 43 15 55</p>
             <p class="mt-4 italic">Votre réussite est notre priorité absolue.</p>
         </div>
     </footer>
 
+    <!-- BOUTON FLOTTANT WHATSAPP -->
+    <a href="https://wa.me/33753431555?text=Bonjour%2C%0A%0AJe%20souhaite%20avoir%20des%20renseignements%20sur%20les%20cours%20SciencesFlix." target="_blank" title="Nous contacter sur WhatsApp" class="fixed bottom-6 right-6 z-50 bg-[#25D366] hover:bg-[#1ebe5d] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-2xl transition transform hover:scale-110">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
     <script>
-        // Logique de réservation inchangée
+        const WHATSAPP_NUMBER = "33753431555";
         let currentSubject = "";
         let currentLevel = "";
         let currentClass = "";
         let currentProfile = "";
+        let currentDay = "";
+        let currentTime = "";
         const classesData = { 'Collège': ['6ème', '5ème', '4ème', '3ème'], 'Lycée': ['2nde', '1ère', 'Terminale'] };
 
+        // Variables pour les fiches
+        let ficheClass = "";
+        let ficheSubject = "";
+
+        // Fonction de Partage
+        function shareSite() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'SciencesFlix - Coaching Scolaire d\'Élite',
+                    text: 'Regarde ce service de soutien scolaire dans le 78, ça a l\'air top !',
+                    url: window.location.href
+                })
+                .then(() => console.log('Partage réussi'))
+                .catch((error) => console.log('Erreur de partage', error));
+            } else {
+                alert("Le partage n'est pas supporté sur ce navigateur. Copiez le lien : " + window.location.href);
+            }
+        }
+
+        // Gestion Modale Cours
         function openModal(s) { 
             currentSubject = s; 
-            currentLevel = ""; currentClass = ""; currentProfile = "";
+            currentLevel = ""; currentClass = ""; currentProfile = ""; currentDay = ""; currentTime = "";
             document.getElementById('classModal').style.display = 'flex'; 
             resetModal(); 
         }
         function hideModal() { document.getElementById('classModal').style.display = 'none'; }
+        
         function toggleContactModal() {
             const m = document.getElementById('contactModal');
             m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
         }
+
         function resetModal() {
-            ['stepSubject', 'stepLevel', 'stepClass', 'stepProfile', 'stepSlots'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            ['stepSubject', 'stepLevel', 'stepClass', 'stepProfile', 'stepSlots', 'stepSendBooking'].forEach(id => document.getElementById(id).classList.add('hidden'));
             if (!currentSubject) {
                 document.getElementById('modalTitle').innerText = "Choisir votre programme";
                 document.getElementById('stepSubject').classList.remove('hidden');
@@ -201,15 +626,18 @@
             }
             updateDetails();
         }
+
         function selectSubject(s) {
             currentSubject = s; updateDetails();
             document.getElementById('stepSubject').classList.add('hidden');
             document.getElementById('modalTitle').innerText = "Choisir votre niveau";
             document.getElementById('stepLevel').classList.remove('hidden');
         }
+
         function updateDetails() {
-            document.getElementById('selectedDetails').innerText = `${currentSubject} ${currentLevel ? '> '+currentLevel : ''} ${currentClass ? '> '+currentClass : ''}`;
+            document.getElementById('selectedDetails').innerText = `${currentSubject} ${currentLevel ? '> '+currentLevel : ''} ${currentClass ? '> '+currentClass : ''} ${currentDay ? '> '+currentDay+' '+currentTime : ''}`;
         }
+
         function goToClasses(l) {
             currentLevel = l; updateDetails();
             document.getElementById('modalTitle').innerText = "Choisir votre classe";
@@ -223,38 +651,110 @@
                 sc.appendChild(b);
             });
         }
+
         function goToProfile() {
             document.getElementById('modalTitle').innerText = "Votre profil actuel ?";
             document.getElementById('stepClass').classList.add('hidden');
             document.getElementById('stepProfile').classList.remove('hidden');
         }
+
         function goToSlots(p) {
             currentProfile = p; updateDetails();
             document.getElementById('modalTitle').innerText = "Choisir le jour et l'heure";
             document.getElementById('stepProfile').classList.add('hidden');
             document.getElementById('stepSlots').classList.remove('hidden');
         }
-        function finishBooking(day, time) {
-            const email = "scienceflixpro@gmail.com";
-            const subject = `RÉSERVATION SCIENCESFLIX : ${currentSubject} - ${day}`;
-            const body = `Bonjour,\n\nJe souhaite réserver un cours de sciences avec les informations suivantes :\n\n` +
-                         `--- INFOS ÉLÈVE ---\n` +
-                         `Nom et Prénom de l'élève : ....................\n` +
-                         `Classe : ${currentClass} (${currentLevel})\n` +
-                         `Matière : ${currentSubject}\n` +
-                         `Profil : ${currentProfile}\n\n` +
-                         `--- INFOS PARENT ---\n` +
-                         `Nom et Prénom du parent : ....................\n` +
-                         `Numéro de téléphone : ....................\n\n` +
-                         `--- CRÉNEAU SOUHAITÉ ---\n` +
-                         `Jour : ${day}\n` +
-                         `Horaire : de ${time} (Séance de 2h)\n\n` +
-                         `Merci de me confirmer la disponibilité.\n\nCordialement.`;
-            window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        function chooseBookingChannel(day, time) {
+            currentDay = day;
+            currentTime = time;
+            updateDetails();
+            document.getElementById('modalTitle').innerText = "Finaliser la réservation";
+            document.getElementById('stepSlots').classList.add('hidden');
+            document.getElementById('stepSendBooking').classList.remove('hidden');
+        }
+
+        function getBookingBody() {
+            return `Bonjour,\n\nJe souhaite réserver un cours de sciences avec les informations suivantes :\n\n` +
+                   `--- INFOS ÉLÈVE ---\n` +
+                   `Nom et Prénom de l'élève : ....................\n` +
+                   `Classe : ${currentClass} (${currentLevel})\n` +
+                   `Matière : ${currentSubject}\n` +
+                   `Profil : ${currentProfile}\n\n` +
+                   `--- INFOS PARENT ---\n` +
+                   `Nom et Prénom du parent : ....................\n` +
+                   `Numéro de téléphone : ....................\n\n` +
+                   `--- CRÉNEAU SOUHAITÉ ---\n` +
+                   `Jour : ${currentDay}\n` +
+                   `Horaire : de ${currentTime} (Séance de 2h)\n\n` +
+                   `Merci de me confirmer la disponibilité.\n\nCordialement.`;
+        }
+
+        function sendBookingWhatsApp() {
+            const text = `RÉSERVATION SCIENCESFLIX : ${currentSubject} - ${currentDay}\n\n` + getBookingBody();
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
             hideModal();
         }
 
-        // Effet de scroll sur la barre de navigation
+        function sendBookingEmail() {
+            const email = "scienceflixpro@gmail.com";
+            const subject = `RÉSERVATION SCIENCESFLIX : ${currentSubject} - ${currentDay}`;
+            window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(getBookingBody())}`;
+            hideModal();
+        }
+
+        // Gestion Modale Fiches
+        function openFichesModal() {
+            ficheClass = "";
+            ficheSubject = "";
+            document.getElementById('fichesModal').style.display = 'flex';
+            document.getElementById('ficheStepClass').classList.remove('hidden');
+            document.getElementById('ficheStepSubject').classList.add('hidden');
+            document.getElementById('ficheStepConfirm').classList.add('hidden');
+            document.getElementById('ficheDetails').innerText = "Étape 1 : Choisissez votre classe";
+        }
+
+        function hideFichesModal() {
+            document.getElementById('fichesModal').style.display = 'none';
+        }
+
+        function selectFicheClass(c) {
+            ficheClass = c;
+            document.getElementById('ficheDetails').innerText = `${ficheClass} > Choisissez la matière`;
+            document.getElementById('ficheStepClass').classList.add('hidden');
+            document.getElementById('ficheStepSubject').classList.remove('hidden');
+        }
+
+        function selectFicheSubject(s) {
+            ficheSubject = s;
+            document.getElementById('ficheDetails').innerText = `${ficheClass} > ${ficheSubject}`;
+            document.getElementById('ficheStepSubject').classList.add('hidden');
+            document.getElementById('ficheStepConfirm').classList.remove('hidden');
+        }
+
+        function getFicheBody() {
+            return `Bonjour,\n\nJe souhaite commander les fiches de révision suivantes :\n\n` +
+                   `--- DÉTAILS DE LA COMMANDE ---\n` +
+                   `Classe : ${ficheClass}\n` +
+                   `Matière(s) : ${ficheSubject}\n\n` +
+                   `--- MES COORDONNÉES ---\n` +
+                   `Nom et Prénom : ....................\n\n` +
+                   `Merci de m'envoyer le lien de paiement afin que je puisse recevoir le lien Drive / fichier ZIP des fiches.\n\nCordialement.`;
+        }
+
+        function finishFicheOrderWhatsApp() {
+            const text = `COMMANDE FICHES SCIENCESFLIX : ${ficheClass} - ${ficheSubject}\n\n` + getFicheBody();
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+            hideFichesModal();
+        }
+
+        function finishFicheOrderEmail() {
+            const email = "scienceflixpro@gmail.com";
+            const subject = `COMMANDE FICHES SCIENCESFLIX : ${ficheClass} - ${ficheSubject}`;
+            window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(getFicheBody())}`;
+            hideFichesModal();
+        }
+
         window.addEventListener('scroll', function() {
             const nav = document.getElementById('mainNav');
             if (window.scrollY > 50) {
